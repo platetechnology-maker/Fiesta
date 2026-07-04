@@ -1,0 +1,351 @@
+/* ===========================
+   ESTILOS GENERALES
+=========================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:'Orbitron',sans-serif;
+
+    background:url("imagenes/fondo.jpg") no-repeat center center fixed;
+    background-size:cover;
+
+    color:white;
+
+    overflow-y:auto;
+    overflow-x:hidden;
+
+    min-height:100vh;
+
+}
+
+/* Capa oscura */
+
+body::before{
+
+content:"";
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,.60);
+
+z-index:-2;
+
+}
+
+/* Luces de fondo */
+
+body::after{
+
+content:"";
+
+position:fixed;
+
+top:-50%;
+left:-50%;
+
+width:200%;
+height:200%;
+
+background:
+radial-gradient(circle,#00ffff30 10%,transparent 40%),
+radial-gradient(circle,#ff00ff30 15%,transparent 45%);
+
+animation:girar 18s linear infinite;
+
+z-index:-1;
+
+}
+
+@keyframes girar{
+
+0%{
+
+transform:rotate(0deg);
+
+}
+
+100%{
+
+transform:rotate(360deg);
+
+}
+
+}
+
+/* ===========================
+   TARJETA
+=========================== */
+
+.card{
+
+width:92%;
+
+max-width:700px;
+
+margin:40px auto;
+
+padding:30px;
+
+border-radius:25px;
+
+background:rgba(20,20,20,.80);
+
+border:3px solid cyan;
+
+box-shadow:
+
+0 0 20px cyan,
+
+0 0 40px #00ffff,
+
+0 0 70px #ff00ff;
+
+text-align:center;
+
+}
+
+/* ===========================
+   TITULOS
+=========================== */
+
+h1{
+
+font-size:52px;
+
+color:#00ffff;
+
+text-shadow:
+
+0 0 15px cyan,
+
+0 0 40px cyan;
+
+animation:brillo 1.5s infinite alternate;
+
+}
+
+h2{
+
+margin-top:15px;
+
+color:#ff00ff;
+
+font-size:26px;
+
+}
+
+@keyframes brillo{
+
+0%{
+
+opacity:.7;
+
+}
+
+100%{
+
+opacity:1;
+
+}
+
+}
+
+/* ===========================
+   CONTADOR
+=========================== */
+
+#countdown{
+
+display:flex;
+
+justify-content:center;
+
+flex-wrap:wrap;
+
+gap:15px;
+
+margin:30px 0;
+
+}
+
+#countdown div{
+
+width:95px;
+
+padding:18px;
+
+background:#111;
+
+border-radius:15px;
+
+border:2px solid cyan;
+
+box-shadow:
+
+0 0 12px cyan,
+
+0 0 25px magenta;
+
+}
+
+#countdown span{
+
+font-size:35px;
+
+display:block;
+
+font-weight:bold;
+
+color:white;
+
+}
+
+#countdown p{
+
+margin-top:10px;
+
+font-size:14px;
+
+color:#00ffff;
+
+}
+
+/* ===========================
+   IMAGEN
+=========================== */
+
+img{
+
+width:100%;
+
+border-radius:20px;
+
+margin:25px 0;
+
+border:3px solid #ff00ff;
+
+box-shadow:
+
+0 0 20px #ff00ff,
+
+0 0 40px cyan;
+
+}
+
+/* ===========================
+   TEXTO
+=========================== */
+
+.info{
+
+font-size:20px;
+
+line-height:2;
+
+margin-top:20px;
+
+}
+
+/* ===========================
+   BOTÓN
+=========================== */
+
+button{
+
+margin-top:30px;
+
+padding:16px 45px;
+
+font-size:20px;
+
+font-weight:bold;
+
+border:none;
+
+border-radius:50px;
+
+cursor:pointer;
+
+background:#ff0088;
+
+color:white;
+
+box-shadow:
+
+0 0 15px #ff0088,
+
+0 0 35px #ff0088;
+
+transition:.3s;
+
+}
+
+button:hover{
+
+background:#00ffff;
+
+transform:scale(1.05);
+
+box-shadow:
+
+0 0 20px cyan,
+
+0 0 40px cyan;
+
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+
+@media(max-width:768px){
+
+h1{
+
+font-size:40px;
+
+}
+
+h2{
+
+font-size:20px;
+
+}
+
+#countdown span{
+
+font-size:28px;
+
+}
+
+.info{
+
+font-size:17px;
+
+}
+
+button{
+
+width:100%;
+
+font-size:18px;
+
+}
+
+}
